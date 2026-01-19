@@ -1,0 +1,15 @@
+# Render Web Service
+# https://render.com
+
+services:
+  - type: web
+    name: study-agent-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: DATABASE_URL
+        value: sqlite:///./study_agent.db
